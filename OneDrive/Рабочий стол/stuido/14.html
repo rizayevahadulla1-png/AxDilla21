@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rizayev Ahadilla • 3D Portfolio</title>
+
+<style>
+:root{
+  --bg:#05060a;
+  --card:#0c1220;
+  --text:#e6ecf5;
+  --muted:#9aa4b2;
+  --accent:#7c8cff;
+  --accent2:#00ffd5;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== STAR BACKGROUND ===== */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+/* ===== 3D CUBE ===== */
+.scene{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  perspective:1000px;
+}
+.cube{
+  position:absolute;
+  top:50%;left:50%;
+  width:220px;height:220px;
+  transform-style:preserve-3d;
+  animation:spin 18s linear infinite;
+}
+.cube span{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,
+    rgba(124,140,255,.35),
+    rgba(0,255,213,.15));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 0 60px rgba(124,140,255,.4);
+}
+.cube span:nth-child(1){transform:rotateY(0) translateZ(110px)}
+.cube span:nth-child(2){transform:rotateY(90deg) translateZ(110px)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(110px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(110px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(110px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(110px)}
+
+@keyframes spin{
+  from{transform:translate(-50%,-50%) rotateX(0) rotateY(0)}
+  to{transform:translate(-50%,-50%) rotateX(360deg) rotateY(360deg)}
+}
+
+/* ===== HERO ===== */
+header{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:40px;
+}
+.hero{
+  max-width:900px;
+  text-align:center;
+  background:rgba(12,18,32,.75);
+  backdrop-filter:blur(14px);
+  border-radius:24px;
+  padding:50px;
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .15s ease;
+}
+.hero h1{
+  font-size:clamp(36px,6vw,60px);
+  margin:0;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:t 1ransparent;
+  text-shadow:0 0 35px rgba(124,140,255,.6);
+}
+.subtitle{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.hero p{
+  margin:22px auto 30px;
+  max-width:650px;
+  color:var(--muted);
+}
+
+/* ===== BUTTONS ===== */
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:12px 24px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#05060a;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 10px 30px rgba(124,140,255,.45);
+}
+.btn.outline{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:100px 24px;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+h2{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:50px;
+}
+
+/* ===== SKILLS ===== */
+.skill-bar{
+  margin-bottom:20px;
+}
+.skill-bar span{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+.bar{
+  height:10px;
+  border-radius:10px;
+  background:#111;
+  overflow:hidden;
+  margin-top:6px;
+}
+.bar div{
+  height:100%;
+  width:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  transition:1.5s;
+}
+
+/* ===== PROJECTS ===== */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.project{
+  background:var(--card);
+  padding:26px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.08);
+  transition:.4s;
+}
+.project:hover{
+  transform:translateY(-10px);
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+
+/* ===== CONTACT ===== */
+form{
+  max-width:600px;
+  margin:auto;
+  display:grid;
+  gap:14px;
+}
+input,textarea{
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#0a1020;
+  color:white;
+}
+textarea{resize:none;height:120px}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.reveal.show{
+  opacity:1;
+  transform:none;
+}
+
+footer{
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+}
+@media (max-width:768px){
+  .hero{
+    padding:30px;
+  }
+  .hero h1{
+    font-size:clamp(28px,8vw,48px);
+  }
+  .btns{
+    flex-direction:column;
+    gap:10px;
+  }
+  .projects{
+    grid-template-columns:1fr;
+  }
+  section{
+    padding:60px 16px;
+  }
+  .skill-bar span{
+    font-size:13px;
+  }
+  form{
+    gap:10px;
+  }
+}
+@media (max-width:480px){
+  .hero{
+    padding:20px;
+  }
+  .hero h1{
+    font-size:clamp(24px,10vw,36px);
+  }
+  blockquote{
+    font-size:16px;
+  }
+}
+@media (max-width:768px){
+  .skill-card img{
+    width:50px;height:50px;
+  }
+  .skill-card h3{
+    font-size:16px;
+  }
+  .skill-card p{
+    font-size:13px;
+  }
+}
+@media (max-width:480px){
+  .skill-card img{
+    width:40px;height:40px;
+  }
+  .skill-card h3{
+    font-size:14px;
+  }
+  .skill-card p{
+    font-size:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="scene">
+  <div class="cube">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<header>
+  <div class="hero" id="hero">
+    <h1>Hi, I’m <span>Rizayev Ahadilla</span></h1>
+    <div class="subtitle">Frontend • Dark UI • 3D Web</div>
+    <p>I create modern, animated, dark-style websites with clean UI and smooth motion.</p>
+    <div class="btns">
+      <a href="#skills" class="btn">Skills</a>
+      <a href="#projects" class="btn outline">Projects</a>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="container reveal">
+    <h2>Skills</h2>
+
+    <div class="skill-bar"><span><b>HTML</b>90%</span><div class="bar"><div style="width:90%"></div></div></div>
+    <div class="skill-bar"><span><b>CSS</b>85%</span><div class="bar"><div style="width:85%"></div></div></div>
+    <div class="skill-bar"><span><b>JavaScript</b>70%</span><div class="bar"><div style="width:70%"></div></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container reveal">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">3D Portfolio Website</div>
+      <div class="project">Dark Landing Page</div>
+      <div class="project">Animated UI Concept</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container reveal">
+    <h2>Contact</h2>
+    <form>
+      <input placeholder="Your name">
+      <input placeholder="Email">
+      <textarea placeholder="Message"></textarea>
+      <button class="btn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+© 2025 • Rizayev Ahadilla
+</footer>
+
+<script>
+/* HERO 3D TILT */
+const hero=document.getElementById("hero");
+document.addEventListener("mousemove",e=>{
+  hero.style.transform=
+    `rotateY(${(window.innerWidth/2-e.clientX)/30}deg)
+     rotateX(${(window.innerHeight/2-e.clientY)/30}deg)`;
+});
+
+/* SCROLL REVEAL */
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(r=>{
+    if(r.getBoundingClientRect().top<window.innerHeight-100)
+      r.classList.add("show");
+  });
+});
+
+/* STARS */
+const c=document.getElementById("stars"),ctx=c.getContext("2d");
+let w,h,stars=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
+resize();onresize=resize;
+for(let i=0;i<120;i++)
+  stars.push({x:Math.random()*w,y:Math.random()*h,s:Math.random()*2});
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.globalAlpha=s.s/2;
+    ctx.fillRect(s.x,s.y,s.s,s.s);
+    s.y+=0.3;if(s.y>h)s.y=0;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+<section style="padding:100px 24px">
+  <div style="
+    max-width:1000px;
+    margin:auto;
+    background:rgba(12,18,32,.7);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:40px;
+  ">
+
+    <h2 style="text-align:center;margin-bottom:30px">
+      Quick Profile Overview
+    </h2>
+
+    <table style="
+      width:100%;
+      border-collapse:collapse;
+      color:#e6ecf5;
+      font-size:15px;
+    ">
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Full Name</td>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Rizayev Ahadilla</td>
+      </tr>
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Role</td>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Frontend Developer</td>
+      </tr>
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Specialty</td>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Dark UI, 3D Animations</td>
+      </tr>
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Experience Level</td>
+        <td style="padding:14px;border-bottom:1px solid rgba(255,255,255,.1)">Junior → Growing</td>
+      </tr>
+      <tr>
+        <td style="padding:14px">Focus</td>
+        <td style="padding:14px">Modern & Interactive Web</td>
+      </tr>
+    </table>
+
+  </div>
+</section>
+<section style="padding:100px 24px">
+  <div style="
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:24px;
+  ">
+
+    <div style="text-align:center;padding:30px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);">
+      <h2>10+</h2>
+      <p style="color:#9aa4b2">Projects</p>
+    </div>
+
+    <div style="text-align:center;padding:30px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);">
+      <h2>2+</h2>
+      <p style="color:#9aa4b2">Years Learning</p>
+    </div>
+
+    <div style="text-align:center;padding:30px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);">
+      <h2>100%</h2>
+      <p style="color:#9aa4b2">Dark UI Love</p>
+    </div>
+
+  </div>
+</section>
+<!-- ===== TIMELINE ===== -->
+<section style="padding:100px 24px">
+  <div style="max-width:900px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:40px">My Journey</h2>
+
+    <div style="border-left:2px solid rgba(124,140,255,.4);padding-left:30px">
+
+      <div style="margin-bottom:30px">
+        <h4>2023</h4>
+        <p style="color:#9aa4b2">Started HTML & CSS</p>
+      </div>
+
+      <div style="margin-bottom:30px">
+        <h4>2024</h4>
+        <p style="color:#9aa4b2">Focused on Dark UI & animations</p>
+      </div>
+
+      <div>
+        <h4>2025</h4>
+        <p style="color:#9aa4b2">Building advanced 3D portfolios</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ===== FAQ ===== -->
+<section style="padding:100px 24px">
+  <div style="max-width:900px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:40px">FAQ</h2>
+
+    <details style="margin-bottom:14px;
+      background:rgba(12,18,32,.7);
+      padding:20px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.08)">
+      <summary>Do you use JavaScript?</summary>
+      <p style="color:#9aa4b2">Yes, but I focus on clean and minimal usage.</p>
+    </details>
+
+    <details style="margin-bottom:14px;
+      background:rgba(12,18,32,.7);
+      padding:20px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.08)">
+      <summary>Is this mobile friendly?</summary>
+      <p style="color:#9aa4b2">Yes, fully responsive.</p>
+    </details>
+
+  </div>
+</section>
+<!-- ===== QUOTE ===== -->
+<section style="padding:120px 24px;text-align:center">
+  <blockquote style="
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+    font-style:italic;
+    color:#9aa4b2;
+  ">
+    “Design is not just how it looks,  
+    but how it feels and moves.”
+  </blockquote>
+</section>
+
+
+
+<!-- ===== FUN STATS ===== -->
+<section style="padding:80px 24px">
+  <div style="
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:20px;
+  ">
+    <div style="text-align:center;padding:25px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);
+      transition:0.3s; hover:transform:scale(1.05);">
+      <h2>50+</h2>
+      <p style="color:#9aa4b2">Cups of Coffee</p>
+    </div>
+    <div style="text-align:center;padding:25px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);">
+      <h2>30+</h2>
+      <p style="color:#9aa4b2">Clients</p>
+    </div>
+    <div style="text-align:center;padding:25px;border-radius:20px;
+      background:rgba(12,18,32,.7);
+      border:1px solid rgba(255,255,255,.08);">
+      <h2>200+</h2>
+      <p style="color:#9aa4b2">Coded Hours</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALL TO ACTION ===== -->
+<section style="padding:100px 24px;text-align:center">
+  <div style="
+    max-width:700px;
+    margin:auto;
+    background:rgba(12,18,32,.7);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.08);
+    padding:40px;
+  ">
+    <h2>Like what you see?</h2>
+    <p style="color:#9aa4b2">Let's build something amazing together.</p>
+    <a href="#contact" class="btn" style="margin-top:20px;display:inline-block;">Get in Touch</a>
+  </div>
+</section>
+<section style="padding:100px 24px">
+  <div style="max-width:1000px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:50px">Our Team & Fun Icons</h2>
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:24px;
+    ">
+      <!-- CARD 1 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        overflow:hidden;
+        text-align:center;
+        padding:20px;
+        transition:transform .3s, box-shadow .3s;
+      " class="team-card">
+        <img src="https://i.pravatar.cc/150?img=1" alt="Member" style="width:100px;height:100px;border-radius:50%;margin-bottom:15px;">
+        <h3 style="margin:5px 0;color:#e6ecf5">John Doe</h3>
+        <p style="color:#9aa4b2;font-size:14px;margin-bottom:10px">Frontend Developer</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+          <img src="https://img.icons8.com/color/48/000000/javascript.png" width="24" title="JavaScript"/>
+          <img src="https://img.icons8.com/color/48/000000/css3.png" width="24" title="CSS"/>
+          <img src="https://img.icons8.com/color/48/000000/html-5.png" width="24" title="HTML"/>
+        </div>
+      </div>
+      
+      <!-- CARD 2 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        overflow:hidden;
+        text-align:center;
+        padding:20px;
+        transition:transform .3s, box-shadow .3s;
+      " class="team-card">
+        <img src="https://i.pravatar.cc/150?img=2" alt="Member" style="width:100px;height:100px;border-radius:50%;margin-bottom:15px;">
+        <h3 style="margin:5px 0;color:#e6ecf5">Jane Smith</h3>
+        <p style="color:#9aa4b2;font-size:14px;margin-bottom:10px">UI/UX Designer</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+          <img src="https://img.icons8.com/color/48/000000/adobe-xd.png" width="24" title="Adobe XD"/>
+          <img src="https://img.icons8.com/color/48/000000/figma.png" width="24" title="Figma"/>
+          <img src="https://img.icons8.com/color/48/000000/photoshop.png" width="24" title="Photoshop"/>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        overflow:hidden;
+        text-align:center;
+        padding:20px;
+        transition:transform .3s, box-shadow .3s;
+      " class="team-card">
+        <img src="https://i.pravatar.cc/150?img=3" alt="Member" style="width:100px;height:100px;border-radius:50%;margin-bottom:15px;">
+        <h3 style="margin:5px 0;color:#e6ecf5">Alex Johnson</h3>
+        <p style="color:#9aa4b2;font-size:14px;margin-bottom:10px">Backend Developer</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+          <img src="https://img.icons8.com/color/48/000000/nodejs.png" width="24" title="Node.js"/>
+          <img src="https://img.icons8.com/color/48/000000/mongodb.png" width="24" title="MongoDB"/>
+          <img src="https://img.icons8.com/color/48/000000/git.png" width="24" title="Git"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARD HOVER ANIMATION SCRIPT ===== -->
+<script>
+const cards = document.querySelectorAll('.team-card');
+cards.forEach(card => {
+  card.addEventListener('mouseenter', ()=>{
+    card.style.transform = 'translateY(-10px) scale(1.05)';
+    card.style.boxShadow = '0 20px 50px rgba(124,140,255,.5)';
+  });
+  card.addEventListener('mouseleave', ()=>{
+    card.style.transform = 'translateY(0) scale(1)';
+    card.style.boxShadow = '0 5px 20px rgba(0,0,0,.2)';
+  });
+});
+</script>
+<section style="padding:100px 24px">
+  <div style="max-width:1000px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:50px">Tools & Skills Explained</h2>
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:24px;
+      justify-items:center;
+    ">
+      <!-- ICON CARD 1 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:20px;
+        text-align:center;
+        transition:transform .3s, box-shadow .3s;
+      " class="skill-card">
+        <img src="https://img.icons8.com/color/96/000000/html-5.png" alt="HTML" style="width:64px;height:64px;margin-bottom:15px;">
+        <h3 style="color:#e6ecf5;margin-bottom:5px">HTML</h3>
+        <p style="color:#9aa4b2;font-size:14px">
+          Markup language for structuring web pages.
+        </p>
+        <p style="color:#7c8cff;font-size:12px;margin-top:8px">
+          Creates page elements like headings, paragraphs, and images.
+        </p>
+      </div>
+
+      <!-- ICON CARD 2 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:20px;
+        text-align:center;
+        transition:transform .3s, box-shadow .3s;
+      " class="skill-card">
+        <img src="https://img.icons8.com/color/96/000000/css3.png" alt="CSS" style="width:64px;height:64px;margin-bottom:15px;">
+        <h3 style="color:#e6ecf5;margin-bottom:5px">CSS</h3>
+        <p style="color:#9aa4b2;font-size:14px">
+          Styles web pages for colors, layout, and fonts.
+        </p>
+        <p style="color:#7c8cff;font-size:12px;margin-top:8px">
+          Creates responsive, beautiful interfaces and animations.
+        </p>
+      </div>
+
+      <!-- ICON CARD 3 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:20px;
+        text-align:center;
+        transition:transform .3s, box-shadow .3s;
+      " class="skill-card">
+        <img src="https://img.icons8.com/color/96/000000/javascript.png" alt="JavaScript" style="width:64px;height:64px;margin-bottom:15px;">
+        <h3 style="color:#e6ecf5;margin-bottom:5px">JavaScript</h3>
+        <p style="color:#9aa4b2;font-size:14px">
+          Programming language for web interactivity.
+        </p>
+        <p style="color:#7c8cff;font-size:12px;margin-top:8px">
+          Makes pages dynamic: sliders, animations, forms, games.
+        </p>
+      </div>
+
+      <!-- ICON CARD 4 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:20px;
+        text-align:center;
+        transition:transform .3s, box-shadow .3s;
+      " class="skill-card">
+        <img src="https://img.icons8.com/color/96/000000/react-native.png" alt="React" style="width:64px;height:64px;margin-bottom:15px;">
+        <h3 style="color:#e6ecf5;margin-bottom:5px">React</h3>
+        <p style="color:#9aa4b2;font-size:14px">
+          JavaScript library for building UI components.
+        </p>
+        <p style="color:#7c8cff;font-size:12px;margin-top:8px">
+          Creates reusable, interactive web elements and apps.
+        </p>
+      </div>
+
+      <!-- ICON CARD 5 -->
+      <div style="
+        background:rgba(12,18,32,.7);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:20px;
+        padding:20px;
+        text-align:center;
+        transition:transform .3s, box-shadow .3s;
+      " class="skill-card">
+        <img src="https://img.icons8.com/color/96/000000/nodejs.png" alt="Node.js" style="width:64px;height:64px;margin-bottom:15px;">
+        <h3 style="color:#e6ecf5;margin-bottom:5px">Node.js</h3>
+        <p style="color:#9aa4b2;font-size:14px">
+          JavaScript runtime for backend development.
+        </p>
+        <p style="color:#7c8cff;font-size:12px;margin-top:8px">
+          Handles server, APIs, databases, and logic behind apps.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARD HOVER ANIMATION SCRIPT ===== -->
+<script>
+const skillCards = document.querySelectorAll('.skill-card');
+skillCards.forEach(card => {
+  card.addEventListener('mouseenter', ()=>{
+    card.style.transform = 'translateY(-10px) scale(1.05)';
+    card.style.boxShadow = '0 20px 50px rgba(124,140,255,.5)';
+  });
+  card.addEventListener('mouseleave', ()=>{
+    card.style.transform = 'translateY(0) scale(1)';
+    card.style.boxShadow = '0 5px 20px rgba(0,0,0,.2)';
+  });
+});
+</script>
+</body>
+</html>
